@@ -11,6 +11,7 @@ import {
 import {
   compressToWebP,
   extractDominantColors,
+  normalizeStudioGarment,
   removeGarmentBackground,
 } from '../lib/imageProcessor';
 import { computeClipEmbedding } from '../lib/clipEmbedding';
@@ -116,13 +117,13 @@ export function AddGarmentSheet({
         console.warn('Background removal failed, falling back to original:', bgErr);
       }
 
-      // 3. Compress cutout & extract dominant colors
-      setStatusText('壓縮與提取主色...');
+      // 3. Studio normalize cutout (auto-trim, white-balance, 4:5 framing) & extract dominant colors
+      setStatusText('棚拍標準化與取色中...');
       const mainRes = cutoutSuccess
-        ? await compressToWebP(activeBlob, 800, 0.86)
+        ? await normalizeStudioGarment(activeBlob, 640, 0.86)
         : origMainRes;
       const thumbRes = cutoutSuccess
-        ? await compressToWebP(activeBlob, 320, 0.82)
+        ? await normalizeStudioGarment(activeBlob, 256, 0.82)
         : origThumbRes;
 
       setCutoutMain(mainRes.dataUrl);
