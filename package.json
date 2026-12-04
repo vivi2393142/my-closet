@@ -1,0 +1,47 @@
+{
+  "name": "my-closet",
+  "version": "1.0.0",
+  "description": "<div align=\"center\">   <h1>My Closet</h1>   <p>專為 iPhone Safari PWA 設計的個人極簡智慧衣櫃與穿搭建議應用</p> </div>",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vivi2393142/my-closet.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/vivi2393142/my-closet/issues"
+  },
+  "homepage": "https://github.com/vivi2393142/my-closet#readme",
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@imgly/background-removal": "^1.7.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "jose": "^6.2.19",
+    "lucide-react": "^1.87.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vercel/node": "^36.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

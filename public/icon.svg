@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#f5f4f2" />
+  <rect x="28" y="28" width="456" height="456" rx="90" stroke="#e3e1dd" stroke-width="2" />
+  <!-- Minimalist editorial hanger silhouette -->
+  <path
+    d="M256 154c0-21 17-36 36-36 18 0 32 13 32 30 0 18-16 28-34 38-18 10-34 20-34 38v14"
+    stroke="#17161a"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M256 238 110 338c-12 8-6 26 8 26h276c14 0 20-18 8-26L256 238Z"
+    stroke="#17161a"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Single oxblood accent dot -->
+  <circle cx="256" cy="312" r="14" fill="#8a2233" />
+</svg>

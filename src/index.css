@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #f5f4f2;
+  --color-surface: #ffffff;
+  --color-stage: #f9f8f6;
+  --color-ink: #17161a;
+  --color-muted: #6b6a72;
+  --color-hairline: #e3e1dd;
+  --color-oxblood: #8a2233;
+  --color-neutral-chip: #ededeb;
+
+  --font-serif: "Newsreader", Georgia, "Noto Serif TC", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans GB", "Microsoft JhengHei", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f5f4f2;
+    color: #17161a;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    min-height: 100dvh;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Signature Embedded UI multi-layer soft shadow */
+.embedded-card {
+  background-color: #ffffff;
+  box-shadow:
+    0 2px 3px -1px rgba(0, 0, 0, 0.08),
+    0 0 0 0.5px rgba(23, 22, 26, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.embedded-float {
+  background-color: #ffffff;
+  box-shadow:
+    0 8px 24px -4px rgba(23, 22, 26, 0.12),
+    0 0 0 0.5px rgba(23, 22, 26, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Safe area helpers for iPhone Safari PWA */
+.pt-safe {
+  padding-top: max(16px, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Horizontal snap carousel */
+.snap-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-carousel > * {
+  scroll-snap-align: center;
+  flex-shrink: 0;
+}
