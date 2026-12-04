@@ -8,10 +8,21 @@ interface AuthGateProps {
   onSuccess: () => void;
 }
 
+const AUTH_ERROR_MESSAGES: Record<string, string> = {
+  missing_code: 'Google 登入未回傳授權碼，請再試一次。',
+  token_exchange_failed: 'Google 授權驗證失敗（請確認 Client Secret 與 Redirect URI）。',
+  no_access_token: '無法取得 Google 存取權杖。',
+  not_allowed: '此 Google 帳號不在 ALLOWED_EMAILS 白名單中。',
+  oauth_error: 'Google 登入過程發生錯誤。',
+};
+
 export function AuthGate({ googleEnabled, pinEnabled, onSuccess }: AuthGateProps) {
   const [pin, setPin] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(() => {
+    const code = new URLSearchParams(window.location.search).get('auth_error');
+    return code ? AUTH_ERROR_MESSAGES[code] || `登入失敗（${code}）` : null;
+  });
 
   const handlePinSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -42,12 +53,19 @@ export function AuthGate({ googleEnabled, pinEnabled, onSuccess }: AuthGateProps
         </p>
 
         {googleEnabled && (
-          <a
-            href="/api/auth/google"
+          <button
+            type="button"
+            onClick={() => {
+              window.location.assign('/api/auth/google');
+            }}
             className="w-full flex items-center justify-center gap-2.5 h-11 rounded-lg bg-[#17161a] text-white text-sm font-medium active:scale-[0.98] transition-transform mb-4"
           >
             使用 Google 帳號登入
-          </a>
+          </button>
+        )}
+
+        {error && !pinEnabled && (
+          <p className="text-xs text-[#8a2233] font-medium mb-3">{error}</p>
         )}
 
         {pinEnabled && (

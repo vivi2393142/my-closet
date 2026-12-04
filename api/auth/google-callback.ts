@@ -10,8 +10,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.redirect(302, '/?auth_error=missing_code');
   }
 
-  const proto = (req.headers['x-forwarded-proto'] as string) || 'https';
-  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  const rawProto = req.headers['x-forwarded-proto'];
+  const proto = (Array.isArray(rawProto) ? rawProto[0] : rawProto || 'https')
+    .split(',')[0]
+    .trim();
+  const rawHost = req.headers['x-forwarded-host'] || req.headers.host;
+  const host = (Array.isArray(rawHost) ? rawHost[0] : rawHost || '')
+    .split(',')[0]
+    .trim();
   const redirectUri = `${proto}://${host}/api/auth/google-callback`;
 
   try {
